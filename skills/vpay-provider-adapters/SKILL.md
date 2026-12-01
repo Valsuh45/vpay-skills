@@ -560,7 +560,7 @@ do not describe phase A as built.~~
 _Corrected 2026-11-27: phase A is built_ (vaam-apps/vpay#422 and #423).
 `deployment.legal_entity` and `merchant_clients[].legal_entity` exist and a
 deployment with two or more `merchant_id`s refuses to boot without them
-(`vpay-ops`, `references/configuration.md`); `charges.provider_account_id` is
+(the `vpay-ops` skill's configuration reference); `charges.provider_account_id` is
 written as `default` and resolved per charge (`vpay-payments`). **What it does
 not do:** the boot refusal checks that the declared ids agree, not that two
 merchants really are one company, so it is the operator's declaration rather
