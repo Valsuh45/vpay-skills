@@ -551,11 +551,21 @@ that as the company being a merchant: one account per rail holding the
 company's own money is not aggregation. The operator's rule is therefore one
 deployment per **legal entity**: several projects of one company may share
 one, and a merchant that is another company, a subsidiary included, needs its
-own. **Nothing in code enforces this yet.** RFC-0009's phase A
+own. ~~**Nothing in code enforces this yet.** RFC-0009's phase A
 (`deployment.legal_entity`, a `legal_entity` on each merchant, a boot refusal
 for a second company, `charges.provider_account_id`) is unbuilt, and counsel
 has not been asked. Do not configure a second company onto a deployment, and
-do not describe phase A as built.
+do not describe phase A as built.~~
+
+_Corrected 2026-11-27: phase A is built_ (vaam-apps/vpay#422 and #423).
+`deployment.legal_entity` and `merchant_clients[].legal_entity` exist and a
+deployment with two or more `merchant_id`s refuses to boot without them
+(`vpay-ops`, `references/configuration.md`); `charges.provider_account_id` is
+written as `default` and resolved per charge (`vpay-payments`). **What it does
+not do:** the boot refusal checks that the declared ids agree, not that two
+merchants really are one company, so it is the operator's declaration rather
+than proof. Counsel has still not been asked. Do not configure a second company
+onto a deployment, and do not describe phase B as built.
 
 ## Proposed port changes that do not exist (2026-09-23)
 
@@ -633,6 +643,7 @@ section as a decision:
   - **Phase A** is for projects of one company: `deployment.legal_entity`, a
     `legal_entity` on each merchant, a boot refusal for a second company, and
     `charges.provider_account_id`, recorded as `default`. No trait change.
+    **Built 2026-11-27** (vaam-apps/vpay#422, #423).
   - **Phase B** is for other companies, on Stripe Connect's shape, the
     maintainer's preference:
     - `acct_…` accounts in the database;

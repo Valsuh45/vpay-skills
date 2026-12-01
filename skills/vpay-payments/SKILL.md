@@ -136,7 +136,7 @@ multi-currency support.
   units overcharges by 100× on a two-decimal currency, with nothing downstream
   able to detect it.
 
-## `charges.provider_account_id` (RFC-0009 Phase A2, 2026-11-20)
+## `charges.provider_account_id` (RFC-0009 Phase A2, since 2026-11-27)
 
 Every `charges` row carries `provider_account_id TEXT NOT NULL` (migration `0064`,
 no column `DEFAULT` after backfill). Confirm (`open_charge`) writes
@@ -145,7 +145,8 @@ before any rail call, and `prepare`, `submit`, `query_status`,
 `verify_registered_holder`, and `refund` resolve the rail configuration from
 `(provider_code, provider_account_id)` via `vpay_provider::resolve_account_config`
 (failing closed with `ProviderError::Config` on any unknown id, never falling
-back).
+back). Phase A has exactly one account per rail, `default`, so no other id
+resolves yet: per-account credentials are phase B and unbuilt.
 
 ## Refunds: a merchant can create one, and no rail has ever returned money
 
